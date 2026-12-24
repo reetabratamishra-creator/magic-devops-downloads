@@ -14,4 +14,4 @@ The installers of Magic DevOps by Magic Workshop. There is no source code here.
 
 **Windows:** run the setup file. If Windows stops it: More info > Run anyway.
 
-From version 3.5.0 on, the app tells you when there is a new version and installs it itself: press the *Update* button at the top right.
+You need this page only once. After that the app asks by itself when there is a new version: press *Yes* and it installs it.
