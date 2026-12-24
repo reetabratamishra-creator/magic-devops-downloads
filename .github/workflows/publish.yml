@@ -27,7 +27,7 @@ jobs:
           mkdir out && cp in/latest.json out/
           jq -rj .payload in/latest.json > list.txt
           jq -r .sig in/latest.json | base64 -d > sig.bin
-          { printf '302a300506032b6570032100' | xxd -r -p; echo 'CuFfHE4NSu34hC8GKm9rFAu/6LjTfarZXN6lO6EVxjA=' | base64 -d; } > key.der
+          { printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; echo 'CuFfHE4NSu34hC8GKm9rFAu/6LjTfarZXN6lO6EVxjA=' | base64 -d; } > key.der
           openssl pkeyutl -verify -rawin -pubin -keyform DER -inkey key.der -in list.txt -sigfile sig.bin
           [ "$(jq -r .version list.txt)" = "$VERSION" ]
           jq -r '.files[] | [.name, .sha256] | @tsv' list.txt | while IFS=$'\t' read -r name sha; do
