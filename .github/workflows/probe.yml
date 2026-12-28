@@ -3,7 +3,7 @@ on: { push: { branches: [probe] } }
 permissions: { contents: read }
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
