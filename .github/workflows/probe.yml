@@ -2,9 +2,21 @@ name: Probe
 on: { push: { branches: [probe] } }
 permissions: { contents: read }
 jobs:
-  t:
+  mac:
     runs-on: macos-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - run: bash probe.sh
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.22', cache: false }
+      - run: npm i --no-save --no-package-lock electron@45
+      - run: cd wp/go; go build -o l.exe .
+      - run: ./wp/run.ps1
