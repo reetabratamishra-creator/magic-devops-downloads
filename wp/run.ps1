@@ -1,4 +1,4 @@
-Get-ChildItem node_modules\electron | Select-Object -ExpandProperty Name; $e = (node -e "process.stdout.write(require(electron))"); "electron at $e"
+$e = (Resolve-Path "node_modules\electron\dist\electron.exe").Path
 foreach ($t in @(@("hide",""), @("hide","1"), @("show",""))) {
   $out = "$env:TEMP\o-$($t[0])-$($t[1]).json"; $env:OUT = $out; $env:FIX = $t[1]
   & wp\go\l.exe $t[0] $e "$PWD\wp\app"
