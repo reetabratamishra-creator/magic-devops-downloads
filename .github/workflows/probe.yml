@@ -3,7 +3,8 @@ on: { push: { branches: [probe] } }
 permissions: { contents: read }
 jobs:
   t:
-    strategy: { matrix: { os: [macos-latest, windows-latest] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
-    steps: [ { run: "echo ok" } ]
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash probe.sh
